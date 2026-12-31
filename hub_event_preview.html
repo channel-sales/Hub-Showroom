@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_top"><title>Hub Event Space</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f3;color:#191919;font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif;font-size:15px;line-height:1.5}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}button,select,input,textarea{border:1px solid #d9d9d7;border-radius:8px;background:#fff;color:#151515}button{padding:10px 15px;font-weight:700}button.primary{background:#171717;color:#fff;border-color:#171717}a{color:#252525}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #555;outline-offset:2px}h1,h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:18px;letter-spacing:-.3px}small,.muted{color:#666;font-size:13px}.wrap{padding:4px 0 24px;max-width:1500px;margin:auto}.notice{background:#fff;border:1px solid #e1e1df;border-radius:12px;padding:17px 20px;margin-bottom:17px;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline}.notice b{font-size:15px}.notice span{font-size:13px;color:#555}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(330px,.8fr);gap:18px;align-items:start}.panel{border:1px solid #e1e1df;background:#fff;border-radius:14px;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;padding:20px;gap:12px;border-bottom:1px solid #ececea}.panelhead p{margin-top:4px}.posts{padding:0 20px}.post{padding:21px 0;border-bottom:1px solid #e8e8e6}.post:last-child{border-bottom:0}.posttop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.posttop h3{overflow-wrap:anywhere}.state{flex-shrink:0;border-radius:999px;padding:5px 10px;background:#efefed;color:#545454;font-size:12px;font-weight:700}.state.confirmed{background:#e6f1e9;color:#285d3e}.state.discuss{background:#f9eed9;color:#805911}.state.denied{background:#f5e6e6;color:#8b3c3c}.meta{margin-top:7px;color:#5a5a5a;font-size:13px;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:1fr 1fr;gap:9px 20px;padding:13px 15px;background:#f6f6f4;border-radius:9px;margin:15px 0}.detail{min-width:0}.detail span{display:block;font-size:12px;color:#666}.detail b{font-size:14px;font-weight:600;overflow-wrap:anywhere}.body,.replybody{white-space:pre-wrap;overflow-wrap:anywhere;color:#333}.comments{margin-top:17px;padding-top:12px;border-top:1px solid #e5e5e3}.comments h4{margin:0 0 10px;font-size:13px}.reply{border-left:3px solid #d1d1ce;padding:8px 12px;background:#f8f8f6;margin:8px 0;border-radius:0 7px 7px 0}.replyhead{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;color:#777}.replyhead b{color:#333}.replybody{margin-top:5px;font-size:14px}.replylink{display:inline-block;margin-top:10px;font-size:13px;font-weight:bold;text-underline-offset:3px}.empty{padding:50px 10px;text-align:center;color:#777;font-size:14px}.formbody{padding:20px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:13px;font-weight:700}.formfields{display:grid;gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field input,.field select,.field textarea{width:100%;min-width:0;padding:11px 12px;outline-offset:1px}.field textarea{resize:vertical;min-height:115px}.field input[type=date],.field input[type=time]{min-height:45px}.hint{font-size:12px;color:#686868}.footnote{border-top:1px solid #e7e7e5;padding-top:14px;font-size:13px;color:#666;line-height:1.6}.submit{width:100%;min-height:45px}.msg{padding:10px 12px;border-radius:8px;background:#f2f2f0;color:#333;white-space:pre-wrap;font-size:13px;margin-top:10px}.msg.error{background:#f9eaea;color:#8a2828}.msg.success{background:#e8f1e8;color:#255c38}.msg:empty{display:none}.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.adminform{padding:15px;border:1px solid #dededc;border-radius:9px;margin-top:14px}.adminform h4{font-size:15px}.adminform .formfields{gap:11px}.adminbanner{margin-bottom:15px}.adminmode .grid{display:block;max-width:950px;margin:auto}.adminmode #applyPanel{display:none}.adminmode .notice{max-width:950px;margin:0 auto 15px} [hidden]{display:none!important}
+@media(max-width:780px){.wrap{padding:0 0 20px}.grid{grid-template-columns:1fr}.panelhead,.formbody{padding:16px}.posts{padding:0 16px}.notice{padding:14px}.details{gap:10px}.panel{border-radius:11px}#applyPanel{order:-1}}
+@media(max-width:400px){.pair,.details{grid-template-columns:1fr}.panelhead{align-items:flex-start}}
+</style></head>
+<body><main class="wrap">
+<div class="notice"><b>비즈니스 허브 강남만 신청 가능</b><span>본 게시판은 공개된 공간입니다. 전화번호 등 개인정보를 남기지 마세요. 여러분의 정보는 소중하니까요. 유통망명을 기재해 주시면 담당자가 별도로 연락드립니다.</span></div>
+<div id="preview" class="msg" hidden>미리보기 화면입니다. 구글 스프레드시트 연결 후 신청글과 담당자 댓글이 모든 이용자에게 표시됩니다.</div>
+<div id="adminBanner" class="notice adminbanner" hidden><b>담당자 댓글 작성</b><span>담당자만 비밀번호 확인 후 댓글을 등록할 수 있습니다.</span></div>
+<div class="grid" style="margin-top:14px">
+<section class="panel"><div class="panelhead"><div><h2>공간 대여 신청 게시판</h2><p id="boardSummary" class="muted" aria-live="polite">신청 목록을 불러오는 중…</p></div><button id="refresh" type="button">새로고침</button></div><div id="boardMessage" class="msg" role="status"></div><div class="posts" id="posts"></div></section>
+<section class="panel" id="applyPanel"><div class="panelhead"><div><h2>공간 대여 신청</h2><p class="muted">행사 계획을 남겨주시면 담당자가 확인합니다.</p></div></div>
+<form id="apply" class="formbody">
+<div class="formfields">
+<div class="field"><label for="dealer">유통망명 *</label><input id="dealer" name="dealer" required maxlength="80" placeholder="예: OO OPC"></div>
+<div class="field"><label for="eventTitle">행사명 *</label><input id="eventTitle" name="title" required maxlength="100" placeholder="예: 고객 초청 세미나"></div>
+<div class="field"><label for="eventDate">희망 일자 *</label><input id="eventDate" name="date" type="date" required></div>
+<div class="pair"><div class="field"><label for="start">시작 시간 *</label><input id="start" name="start" type="time" required></div><div class="field"><label for="end">종료 시간 *</label><input id="end" name="end" type="time" required></div></div>
+<div class="pair"><div class="field"><label for="people">예상 인원 *</label><input id="people" name="people" type="number" min="1" max="999" step="1" required placeholder="명"></div><div class="field"><label for="eventType">행사 유형 *</label><select id="eventType" name="type" required><option value="">선택</option><option>고객 초청 세미나</option><option>비즈니스 네트워킹</option><option>고객사 미팅 및 컨설팅</option><option>교육 및 워크숍</option><option>기타 행사</option></select></div></div>
+<div class="field"><label for="body">행사 내용 *</label><textarea id="body" name="body" required maxlength="1000" placeholder="행사 목적, 진행 방식, 공간 활용 계획 등"></textarea><span class="hint">개인정보나 고객사의 비공개 정보를 기재하지 마세요.</span></div>
+<div class="trap" aria-hidden="true"><label for="website">비워두세요</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="footnote">신청 내용은 공개되며, 신청만으로 예약이 확정되지 않습니다. 담당자 댓글을 통해 예약 확정 여부를 확인해 주세요.</div>
+<button id="submit" class="primary submit" type="submit">공간 대여 신청하기</button>
+<div id="applyMessage" role="status" class="msg"></div>
+</div></form></section>
+</div></main>
+<script>
+'use strict';
+const CFG={"preview": true, "admin": false, "url": "", "post": ""};
+const $=id=>document.getElementById(id);
+const form=$('apply'), submit=$('submit'), posts=$('posts');
+const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node};
+function message(el,text,kind=''){el.className='msg'+(kind?' '+kind:'');el.textContent=text||''}
+function rpc(method,payload){
+ return new Promise((resolve,reject)=>{
+  if(CFG.preview||typeof google==='undefined'||!google.script||!google.script.run){reject(new Error('아직 구글 스프레드시트에 연결되지 않았습니다.'));return}
+  const runner=google.script.run.withSuccessHandler(resolve).withFailureHandler(reject);
+  if(method==='getBoard')runner.getBoard();else if(method==='createApplication')runner.createApplication(payload);else if(method==='addComment')runner.addComment(payload);else reject(new Error('잘못된 요청입니다.'));
+ });
+}
+function err(e){return e&&e.message?String(e.message):'요청 처리에 실패했습니다. 잠시 후 다시 시도해 주세요.'}
+function detail(label,value){const d=make('div','detail');d.append(make('span','',label),make('b','',value||'—'));return d}
+function stateClass(s){return s==='예약 확정'?'confirmed':s==='추가 협의'?'discuss':s==='예약 불가'?'denied':''}
+function adminLink(id){const u=new URL(CFG.url);u.searchParams.set('mode','admin');u.searchParams.set('post',id);return u.href}
+function commentForm(post){
+ const f=make('form','adminform');f.append(make('h4','','담당자 댓글'));
+ const fields=make('div','formfields');
+ function field(label,control){const d=make('div','field'), l=make('label','',label);l.append(control);d.append(l);fields.append(d);return control}
+ const who=make('input');who.type='text';who.required=true;who.maxLength=40;who.value='명윤진';field('작성자',who);
+ const body=make('textarea');body.required=true;body.maxLength=700;body.placeholder='예약 확정입니다. 별도 연락드리겠습니다.';field('댓글',body);
+ const status=make('select');for(const [value,label] of [['','댓글만 등록 (확정 문구 자동 반영)'],['예약 확정','예약 확정'],['추가 협의','추가 협의'],['예약 불가','예약 불가'],['신청 접수','신청 접수']]){const o=make('option','',label);o.value=value;status.append(o)}field('예약 상태',status);
+ const pw=make('input');pw.type='password';pw.required=true;pw.maxLength=256;pw.autocomplete='current-password';pw.placeholder='담당자 비밀번호';field('비밀번호',pw);
+ const quick=make('button','','예약 확정 문구 넣기');quick.type='button';quick.onclick=()=>{body.value='예약 확정입니다. 별도 연락드리겠습니다.';status.value='예약 확정';body.focus()};fields.append(quick);
+ const btn=make('button','primary submit','댓글 등록');btn.type='submit';fields.append(btn);const msg=make('div','msg');msg.setAttribute('role','status');fields.append(msg);f.append(fields);
+ f.addEventListener('submit',async e=>{e.preventDefault();if(!f.reportValidity())return;btn.disabled=true;message(msg,'등록 중…');try{await rpc('addComment',{id:post.id,author:who.value,text:body.value,status:status.value,password:pw.value});pw.value='';await load();message($('boardMessage'),'댓글이 등록되었습니다.','success')}catch(e){message(msg,err(e),'error')}finally{btn.disabled=false}});
+ return f;
+}
+function render(entries){
+ posts.replaceChildren();
+ $('boardSummary').textContent=entries.length+'건의 신청 · 최신 등록순';
+ if(!entries.length){posts.append(make('div','empty','아직 등록된 신청이 없습니다.'));return}
+ for(const p of entries){
+  const card=make('article','post');card.id='application-'+p.id;
+  const top=make('div','posttop');top.append(make('h3','',p.title),make('span','state '+stateClass(p.status),p.status));card.append(top,make('p','meta',p.dealer+' · '+p.at));
+  const details=make('div','details');details.append(detail('희망 일자',p.date),detail('시간',p.start+' – '+p.end),detail('예상 인원',p.people+'명'),detail('행사 유형',p.type));card.append(details,make('p','body',p.body));
+  const comments=make('div','comments');comments.append(make('h4','','담당자 댓글 ('+p.comments.length+')'));
+  if(!p.comments.length)comments.append(make('p','muted','아직 담당자 댓글이 없습니다.'));
+  for(const c of p.comments){const r=make('div','reply'),rh=make('div','replyhead');rh.append(make('b','',c.author),make('span','',c.at));r.append(rh,make('p','replybody',c.text));comments.append(r)}
+  if(CFG.admin&&(!CFG.post||CFG.post===p.id)){comments.append(commentForm(p))}
+  else if(CFG.url){const link=make('a','replylink','담당자 댓글 작성');link.href=adminLink(p.id);link.target='_blank';link.rel='noopener noreferrer';comments.append(link)}
+  card.append(comments);posts.append(card)
+ }
+}
+async function load(){
+ $('refresh').disabled=true;
+ try{const entries=await rpc('getBoard');render(entries);message($('boardMessage'),'');return entries}
+ catch(e){$('boardSummary').textContent='신청 목록을 불러오지 못했습니다.';message($('boardMessage'),err(e),'error');return null}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').addEventListener('click',load);
+function contactFound(text){return /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(text)||/(?:^|[^\d])(?:\+?82[\s.-]?)?(?:0?1[016789]|0\d{1,2})[\s().-]*\d{3,4}[\s.-]*\d{4}(?:[^\d]|$)/.test(text)}
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(CFG.preview||!form.reportValidity())return;
+ const p=Object.fromEntries(new FormData(form).entries()),m=$('applyMessage');
+ if(p.start>=p.end){message(m,'종료 시간은 시작 시간보다 늦어야 합니다.','error');return}
+ if([p.dealer,p.title,p.body].some(contactFound)){message(m,'공개 게시판에는 전화번호나 이메일을 입력하지 말아 주세요.','error');return}
+ submit.disabled=true;message(m,'신청 내용을 등록하는 중…');
+ try{await rpc('createApplication',p);form.reset();message(m,'신청이 접수되었습니다. 담당자 댓글로 예약 확정을 확인해 주세요.','success');await load()}
+ catch(e){message(m,err(e),'error')}
+ finally{submit.disabled=false}
+});
+$('eventDate').min=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+if(CFG.admin){document.body.classList.add('adminmode');$('adminBanner').hidden=false}
+if(CFG.preview){$('preview').hidden=false;$('refresh').disabled=true;submit.disabled=true;$('boardSummary').textContent='구글 시트 연결 대기';posts.append(make('div','empty','구글 시트를 연결하면 실제 신청 목록이 이곳에 표시됩니다.'))}
+else load().then(()=>{if(CFG.admin&&CFG.post){const p=$('application-'+CFG.post);if(p)p.scrollIntoView({block:'start'})}});
+</script></body></html>
